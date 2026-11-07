@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counter</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="counter-device" aria-label="랜덤 증가 카운터">
+        <h1 class="device-title">죄</h1>
+
+        <!-- 빨간 초기화 버튼 -->
+        <button
+          id="resetButton"
+          class="reset-button"
+          type="button"
+          aria-label="숫자를 0으로 초기화"
+          title="초기화"
+        ></button>
+
+        <!-- 숫자 표시창 -->
+        <div
+          class="readout"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div id="digits" class="digit-window">
+            <span class="digit">0</span>
+            <span class="digit">0</span>
+            <span class="digit">0</span>
+            <span class="digit">0</span>
+          </div>
+        </div>
+
+        <!-- 하단의 큰 증가 버튼 -->
+        <button
+          id="countButton"
+          class="count-button"
+          type="button"
+          aria-label="랜덤 숫자 증가"
+          title="눌러서 숫자 증가"
+        >
+          <span class="sr-only">숫자 증가</span>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>

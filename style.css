@@ -1,0 +1,298 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(
+    circle at 50% 30%,
+    #83888d 0%,
+    #686d72 55%,
+    #555b61 100%
+  );
+}
+
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* 카운터 본체 */
+.counter-device {
+  position: relative;
+  width: min(600px, 92vw, 75svh);
+  aspect-ratio: 600 / 700;
+  border-radius: 11%;
+
+  background: linear-gradient(
+    145deg,
+    #c1c4c5 0%,
+    #8b8e90 12%,
+    #5b5e60 36%,
+    #494a4c 67%,
+    #28292c 88%,
+    #191b1d 100%
+  );
+
+  box-shadow:
+    inset 8px 12px 18px rgba(255, 255, 255, 0.25),
+    inset -15px -18px 22px rgba(0, 0, 0, 0.35),
+    0 24px 45px rgba(0, 0, 0, 0.22);
+
+  isolation: isolate;
+}
+
+.counter-device::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09),
+    transparent 28%,
+    transparent 72%,
+    rgba(0, 0, 0, 0.18)
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 상단 제목 */
+.device-title {
+  position: absolute;
+  /* top: 6.2%; */
+  top: 4%;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #08090a;
+  /* font-size: clamp(20px, 5vw, 39px); */
+  font-size: clamp(30px, 7vw, 60px);
+  line-height: 1.1;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -0.04em;
+}
+
+/* 빨간 초기화 버튼 */
+.reset-button {
+  position: absolute;
+  z-index: 2;
+  top: 2%;
+  left: 7.1%;
+  width: 12%;
+  aspect-ratio: 1/1;
+  height: auto;
+
+  border: 4px solid #292c2d;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    to bottom,
+    #ffaaaa 0%,
+    #ff3b38 20%,
+    #ff0606 53%,
+    #a90000 100%
+  );
+
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 5px rgba(75, 0, 0, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 4px rgba(255, 0, 0, 0.7);
+
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    transform 0.12s;
+}
+
+.reset-button:hover {
+  filter: brightness(1.16);
+}
+
+.reset-button:active {
+  transform: translateY(2px);
+  filter: brightness(0.84);
+}
+
+/* 숫자 표시창 */
+.readout {
+  position: absolute;
+  top: 14%;
+  left: 5.4%;
+  width: 89.2%;
+  height: 53.4%;
+
+  border: 5px solid #111213;
+  border-radius: 9%;
+
+  background: linear-gradient(135deg, #040404, #000 75%, #111315);
+
+  box-shadow:
+    0 0 0 3px rgba(165, 168, 170, 0.65),
+    0 4px 8px rgba(0, 0, 0, 0.7),
+    inset 0 8px 14px rgba(0, 0, 0, 0.9);
+
+  overflow: hidden;
+}
+
+/* 표시창 내부 금속 테두리 */
+.readout::before {
+  content: "";
+  position: absolute;
+  inset: 9% 10%;
+  border-radius: 6%;
+
+  background: linear-gradient(
+    150deg,
+    #c2c5c5 0%,
+    #505357 9%,
+    #0b0c0e 17%,
+    #030303 70%,
+    #747779 88%,
+    #c2c4c4 92%,
+    #191a1e 100%
+  );
+
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* 숫자가 들어가는 내부 영역 */
+.digit-window {
+  position: absolute;
+  z-index: 1;
+  inset: 21% 19%;
+  display: flex;
+  overflow: hidden;
+  background: #030303;
+
+  box-shadow:
+    inset 2px 0 15px rgba(0, 0, 0, 0.95),
+    inset -2px 0 15px rgba(0, 0, 0, 0.95);
+}
+
+/* 각각의 숫자 */
+.digit {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+  font-size: clamp(35px, 10vw, 91px);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+  border-right: 2px solid #0e0e0e;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.9);
+}
+
+.digit:last-child {
+  border-right: 0;
+}
+
+/* 숫자 변경 애니메이션 */
+.digit-window.rolling .digit {
+  animation: flip-in 0.22s ease-out;
+}
+
+@keyframes flip-in {
+  0% {
+    transform: translateY(-12%);
+    opacity: 0.45;
+    filter: blur(2px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* 하단 큰 버튼 */
+.count-button {
+  position: absolute;
+  z-index: 2;
+  bottom: 5.6%;
+  left: 24%;
+  width: 52%;
+  height: 24%;
+
+  border: 3px solid #555a5c;
+  border-radius: 7%;
+
+  background: linear-gradient(
+    145deg,
+    #585b5d 0%,
+    #434648 18%,
+    #313538 75%,
+    #282b2e 100%
+  );
+
+  box-shadow:
+    inset 3px 5px 5px rgba(255, 255, 255, 0.42),
+    inset -5px -6px 8px rgba(0, 0, 0, 0.6),
+    0 0 0 3px #25292b,
+    0 7px 8px rgba(0, 0, 0, 0.65);
+
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    filter 0.15s,
+    box-shadow 0.1s;
+}
+
+.count-button:hover {
+  filter: brightness(1.12);
+}
+
+.count-button:active {
+  transform: translateY(5px) scale(0.99);
+  box-shadow:
+    inset 4px 6px 10px rgba(0, 0, 0, 0.6),
+    0 0 0 3px #25292b,
+    0 2px 3px rgba(0, 0, 0, 0.6);
+}
+
+.reset-button:focus-visible,
+.count-button:focus-visible {
+  outline: 3px solid #f5f7ff;
+  outline-offset: 5px;
+}
+
+/* 화면에는 숨기고 접근성 텍스트는 유지 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit-window.rolling .digit {
+    animation: none;
+  }
+  .reset-button,
+  .count-button {
+    transition: none;
+  }
+}
