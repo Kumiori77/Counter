@@ -29,7 +29,8 @@ function renderCount() {
 // 하단 큰 버튼: 랜덤 숫자 증가
 countButton.addEventListener("click", () => {
   // 12부터 57까지 중 랜덤 정수 생성
-  const increment = Math.floor(Math.random() * 46) + 32;
+  // const increment = Math.floor(Math.random() * 46) + 32;
+  const increment = 1;
 
   // 현재 숫자에 더하기
   count += increment;
