@@ -2,7 +2,9 @@ const digits = document.getElementById("digits");
 const countButton = document.getElementById("countButton");
 const resetButton = document.getElementById("resetButton");
 
-let count = 0;
+// let count = 0;
+// localStorage에서 가져오기
+let count = Number(localStorage.getItem("count")) || 0;
 
 // 현재 숫자를 화면에 표시
 function renderCount() {
@@ -35,6 +37,9 @@ countButton.addEventListener("click", () => {
   // 현재 숫자에 더하기
   count += increment;
 
+  // 변경된 숫자 저장
+  localStorage.setItem("count", count);
+
   // 화면 업데이트
   renderCount();
 });
@@ -42,6 +47,9 @@ countButton.addEventListener("click", () => {
 // 빨간 버튼: 숫자 초기화
 resetButton.addEventListener("click", () => {
   count = 0;
+
+  // 저장된 숫자 초기화
+  localStorage.setItem("count", count);
   renderCount();
 });
 
